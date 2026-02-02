@@ -353,7 +353,8 @@ export class MultiServiceUploader {
       // 通用必填字段校验
       const requiredFields = MultiServiceUploader.REQUIRED_FIELDS[serviceId];
       if (requiredFields) {
-        const cfg = serviceConfig as Record<string, unknown>;
+        //const cfg = serviceConfig as Record<string, unknown>;
+        const cfg = (serviceConfig as unknown) as Record<string, unknown>;
         const hasAll = requiredFields.every(field => {
           const val = cfg[field];
           return typeof val === 'string' ? val.trim() : val;
